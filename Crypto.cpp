@@ -20,6 +20,7 @@ int main()
 	char mesChifC[MAX];		// message chiffré (chaine de char)
 	int cle=0;				// Clé
 	size_t tailleMessage=0;	// taille d'un message en string
+	
 
 	// Menu
 	

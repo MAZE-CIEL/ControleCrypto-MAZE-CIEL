@@ -1,11 +1,28 @@
-#include "fctChiffre.h"
+0 #include "fctChiffre.h"
 #include <cstring>  // Pour strlen
 #include<iostream>
 using namespace std;
 
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-	// A completer
+	/*
+	FONCTION ChiffreCesarC(mesClair, mesChif, cle)
+		i = 0
+		TANT QUE mesClair[i] != '\0' FAIRE
+			SI mesClair[i] est une minuscule ('a' à 'z') ALORS
+				mesChif[i] = ((mesClair[i] - 'a' + cle) modulo 26) + 'a'
+			SINON SI mesClair[i] est une majuscule ('A' à 'Z') ALORS
+				mesChif[i] = ((mesClair[i] - 'A' + cle) modulo 26) + 'A'
+			SINON
+				mesChif[i] = mesClair[i]
+			FIN SI
+			i = i + 1
+		FIN TANT QUE
+		mesChif[i] = '\0'
+	FIN FONCTION
+	*/
+
+	
 
 }
 

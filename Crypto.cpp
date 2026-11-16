@@ -12,22 +12,47 @@ using namespace std;
 
 int main()
 {
-	std::locale::global(std::locale("fr-FR"));		// pour les accents
-	// Déclarion des variables
-	char choix = '1';
-	char masqueC[MAX];		// masque utilisé (chaine de char)
-	char mesClairC[MAX];	// message (chaine de char) 
-	char mesChifC[MAX];		// message chiffré (chaine de char)
-	int cle=0;				// Clé
-	size_t tailleMessage=0;	// taille d'un message en string
-	
-	cin.ignore(); // Vide le tampon après la saisie précédente (ex: clé ou choix)
-	cin.getline(mesClairC, sizeof(mesClairC));
+    std::locale::global(std::locale("fr-FR")); // pour les accents
+    // Déclaration des variables
+    char choix = '1';
+    char masqueC[MAX];        // masque utilisé (chaine de char)
+    char mesClairC[MAX];      // message (chaine de char)
+    char mesChifC[MAX];       // message chiffré (chaine de char)
+    int cle = 0;              // Clé
+    size_t tailleMessage = 0; // taille d'un message en string
 
+    // Menu
+    do {
+        cout << "\n=== MENU CRYPTOGRAPHIE ===" << endl;
+        cout << "1 - Chiffrer un message (Cesar C)" << endl;
+        cout << "2 - Dechiffrer un message (Cesar C)" << endl;
+        cout << "0 - Quitter" << endl;
+        cout << "Votre choix : ";
+        cin >> choix;
 
-	// Menu
-	
-		// A completer
+        if (choix == '1') {
+            cout << "Entrez la cle : ";
+            cin >> cle;
+            cin.ignore(); // Vide le tampon après la saisie de la clé
 
-	return EXIT_SUCCESS;
+            cout << "Entrez le message en clair : ";
+            cin.getline(mesClairC, sizeof(mesClairC));
+
+            ChiffreCesarC(mesClairC, mesChifC, cle);
+            cout << "Message chiffre : " << mesChifC << endl;
+        }
+        else if (choix == '2') {
+            cout << "Entrez la cle : ";
+            cin >> cle;
+            cin.ignore(); // Vide le tampon après la saisie de la clé
+
+            cout << "Entrez le message chiffre : ";
+            cin.getline(mesChifC, sizeof(mesChifC));
+
+            DechiffreCesarC(mesChifC, mesClairC, cle);
+            cout << "Message en clair : " << mesClairC << endl;
+        }
+    } while (choix != '0');
+
+    return EXIT_SUCCESS;
 }

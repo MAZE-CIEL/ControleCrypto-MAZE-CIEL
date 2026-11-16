@@ -47,7 +47,16 @@ void DechiffreCesarC(const char* const messageChif, char* const messageClair, co
 	Retourner le message en clair
 	*/
 
-
+	int i = 0;
+	while (messageChif[i] != 0 && i < MAX - 1)
+	{
+		if (messageChif[i] != 0x20)
+			messageClair[i] = (messageChif[i] - 'a' - cle + 26) % 26 + 'a';
+		else
+			messageClair[i] = 0x20;
+		i++;
+	}
+	messageClair[i] = 0;
 
 }
 

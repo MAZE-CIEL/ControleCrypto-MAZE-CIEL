@@ -1,4 +1,4 @@
-0 #include "fctChiffre.h"
+#include "fctChiffre.h"
 #include <cstring>  // Pour strlen
 #include<iostream>
 using namespace std;
@@ -22,7 +22,18 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 	FIN FONCTION
 	*/
 
-	
+	int i = 0;
+	while (messageClair[i] != '\0') {
+		if (messageClair[i] >= 'a' && messageClair[i] <= 'z') {
+			messageChif[i] = ((messageClair[i] - 'a' + cle) % 26) + 'a';
+		}
+		else {
+			messageChif[i] = messageClair[i]; // Conserve les espaces tels quels
+		}
+		i++;
+	}
+	messageChif[i] = '\0';
+
 
 }
 

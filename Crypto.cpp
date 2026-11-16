@@ -21,6 +21,9 @@ int main()
 	int cle=0;				// Clé
 	size_t tailleMessage=0;	// taille d'un message en string
 	
+	cin.ignore(); // Vide le tampon après la saisie précédente (ex: clé ou choix)
+	cin.getline(mesClairC, sizeof(mesClairC));
+
 
 	// Menu
 	

@@ -6,29 +6,24 @@ using namespace std;
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
 	/*
-	FONCTION ChiffreCesarC(mesClair, mesChif, cle)
-		i = 0
-		TANT QUE mesClair[i] != '\0' FAIRE
-			SI mesClair[i] est une minuscule ('a' à 'z') ALORS
-				mesChif[i] = ((mesClair[i] - 'a' + cle) modulo 26) + 'a'
-			SINON SI mesClair[i] est une majuscule ('A' à 'Z') ALORS
-				mesChif[i] = ((mesClair[i] - 'A' + cle) modulo 26) + 'A'
-			SINON
-				mesChif[i] = mesClair[i]
-			FIN SI
-			i = i + 1
-		FIN TANT QUE
-		mesChif[i] = '\0'
-	FIN FONCTION
+		Pour chaques caractères du message en claire
+			déterminer le code 0-25 du char
+			ajouter la clé et prendre le modulo 6
+			déterminer ke caractère à partir du code 0-25
+			ajouter le cher au message chiffré
+		ajouter le char nul de fin de chaine
+		Retourner le message chiffé
 	*/
 
 	int i = 0;
-	while (messageClair[i] != '\0') {
-		if (messageClair[i] >= 'a' && messageClair[i] <= 'z') {
-			messageChif[i] = ((messageClair[i] - 'a' + cle) % 26) + 'a';
+	while (messageClair[i] != 0 && i < MAX - 1) 
+	{
+		if (messageClair[i] != 0x20) { 
+
+			messageChif[i] = (messageClair[i] - 'a' + cle) % 26 + 'a';
 		}
 		else {
-			messageChif[i] = messageClair[i]; // Conserve les espaces tels quels
+			messageChif[i] = 0x20; // Conserve les espaces tels quels
 		}
 		i++;
 	}

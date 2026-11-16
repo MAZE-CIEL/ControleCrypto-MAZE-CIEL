@@ -34,7 +34,20 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-	// A completer
+	/*
+	Pour chaque caractère du message chiffré
+		Si ce n'est pas un espace
+			déterminer le code 0-25 au char
+			soustraire la clé, ajouter 26 et prendre le modulo 26
+			déterminer le caractère à partir du code 0-25
+			ajouter le char au message en clair
+		Sinon
+			ajouter un espace au message en clair
+	Ajouter le char nul de fin de chaîne
+	Retourner le message en clair
+	*/
+
+
 
 }
 

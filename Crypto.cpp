@@ -1,7 +1,7 @@
 /// @file Crypto.cpp 
 /// @brief STS CIEL Branly Module Cyber sur la cryptographie
 /// @details Pour GitHub Classroom
-/// @author SD
+/// @author Mazet
 /// @version 0.2 - Visual Studio 2022
 /// @date 30/10/2026
 

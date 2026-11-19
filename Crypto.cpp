@@ -68,7 +68,7 @@ int main()
             cin.getline(mesChifC, sizeof(mesChifC));
 
             DechiffreCode7(mesChifC, mesClairC);
-            cout << "Mot de passe en clair : " << mesClairC << endl;
+            cout << "Mot de passe en clair : " << mesClairC << endl; 
         }
         
 

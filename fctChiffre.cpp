@@ -81,7 +81,20 @@ Pour chaque clé de 1 à 25
 
 void AnalyseFreqC(const char* const messageChif)
 {
-	// A completer
+	 /*
+	Initialiser un tableau de 26 compteurs à 0
+		Pour chaque caractère du message chiffré
+		Si ce n'est pas un espace
+		déterminer le code 0 - 25 au char
+		incrémenter le compteur correspondant à ce code
+
+		Déterminer l'indice (0-25) de la lettre ayant la fréquence maximale
+		Calculer la clé en soustrayant le code de 'E' (4) à cet indice, ajouter 26 et prendre le modulo 26
+
+		Appeler la fonction de chiffrement avec le message chiffré et(26 - clé) pour obtenir le message en clair
+		Afficher le message en clair
+	  */
+
 
 }
 

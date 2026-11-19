@@ -27,6 +27,7 @@ int main()
         cout << "1 - Chiffrer un message (Cesar C)" << endl;
         cout << "2 - Dechiffrer un message (Cesar C)" << endl;
         cout << "3 - Attaque force brute (Cesar C)" << endl;
+        cout << "4 - Dechiffrer un mot de passe (Code 7)" << endl;
         cout << "0 - Quitter" << endl;
         cout << "Votre choix : ";
         cin >> choix;
@@ -61,7 +62,15 @@ int main()
             cout << "Resultats de l'attaque par force brute :" << endl;
             ForceBruteC(mesChifC);
         }
+        else if (choix == '4') {
+            cin.ignore(); // Indispensable pour vider le tampon après "cin >> choix"
+            cout << "Entrez le mot de passe chiffre en hexa : ";
+            cin.getline(mesChifC, sizeof(mesChifC));
 
+            DechiffreCode7(mesChifC, mesClairC);
+            cout << "Mot de passe en clair : " << mesClairC << endl;
+        }
+        
 
 
 

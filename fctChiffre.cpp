@@ -75,7 +75,36 @@ Pour chaque clé de 1 à 25
 	Ajouter le char nul de fin de chaîne
 	Afficher le message en clair
 */
-	
+
+	size_t longueur = strlen(message);
+	char messageClair[MAX];
+
+	for (int cle = 1; cle <= 25; cle++)
+	{
+		for (size_t i = 0; i < longueur; i++)
+		{
+			char c = message[i];
+
+			if (c >= 'A' && c <= 'Z')
+			{
+				int code = c - 'A';
+				int nouveauCode = (code - cle + 26) % 26;
+				messageClair[i] = nouveauCode + 'A';
+			}
+			else if (c >= 'a' && c <= 'z')
+			{
+				int code = c - 'a';
+				int nouveauCode = (code - cle + 26) % 26;
+				messageClair[i] = nouveauCode + 'a';
+			}
+			else
+			{
+				messageClair[i] = c;
+			}
+		}
+		messageClair[longueur] = '\0';
+		printf("%s\n", messageClair);
+	}
 }
 
 
@@ -143,8 +172,30 @@ void DechiffreVigenere(const char* const messageChif, char* const messageClair, 
 
 void DechiffreCode7(const char* const mdpChifH, char* const mdpClair)
 {
-	// A completer
+	//decla
+	char tabcCode7[] = { 0x64, 0x73, 0x66, 0x64, 0x3b, 0x6b, 0x66, 0x6f, 0x41, 0x2c, 0x2e, 0x69, 0x79, 0x65, 0x77, 0x72, 0x6b, 0x6c, 0x64, 0x4a, 0x4b, 0x44, 0x48, 0x53,0x55, 0x42 };
+	char mdpChif[MAX];
+	int seed = 0;
+	int longueurMdp;
 
+	longueurMdp = strlen(mdpChifH) / 2 - 1;
+
+	seed = 10 * (mdpChifH[0] - '0') + (mdpChifH[1] - '0');
+	cout << dec << " Seed:" << seed << endl;
+
+	ConvertirHexChar(mdpChifH, mdpChif);
+
+	cout << " Vous avez rentré le mdp chiffre suivant :";
+	AfficherTabCharEnHexa(mdpChif);
+
+	for (int ind = 1; ind < longueurMdp + 1; ind++) 
+	{
+		mdpClair[ind - 1] = mdpChif[ind] ^ tabcCode7[seed];
+		seed++;
+		seed %= 25;
+
+	}
+	mdpClair[longueurMdp] = 0;
 }
 
 /////////////////////////////////////////////////////////////

@@ -62,9 +62,22 @@ void DechiffreCesarC(const char* const messageChif, char* const messageClair, co
 
 void ForceBruteC(const char* const message)
 {
-	// A completer
-
+	/*
+Pour chaque clé de 1 à 25
+	Pour chaque caractère du message chiffré
+		Si ce n'est pas un espace
+			déterminer le code 0-25 au char
+			soustraire la clé, ajouter 26 et prendre le modulo 26
+			déterminer le caractère à partir du code 0-25
+			ajouter le char au message en clair
+		Sinon
+			ajouter un espace au message en clair
+	Ajouter le char nul de fin de chaîne
+	Afficher le message en clair
+*/
+	
 }
+
 
 void AnalyseFreqC(const char* const messageChif)
 {

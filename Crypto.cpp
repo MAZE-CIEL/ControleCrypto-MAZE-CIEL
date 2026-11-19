@@ -26,6 +26,7 @@ int main()
         cout << "\n=== MENU CRYPTOGRAPHIE ===" << endl;
         cout << "1 - Chiffrer un message (Cesar C)" << endl;
         cout << "2 - Dechiffrer un message (Cesar C)" << endl;
+        cout << "3 - Attaque force brute (Cesar C)" << endl;
         cout << "0 - Quitter" << endl;
         cout << "Votre choix : ";
         cin >> choix;
@@ -52,7 +53,20 @@ int main()
             DechiffreCesarC(mesChifC, mesClairC, cle);
             cout << "Message en clair : " << mesClairC << endl;
         }
-    } while (choix != '0');
+        else if (choix == '3') {
+            cin.ignore(); // Indispensable pour vider le tampon après "cin >> choix"
+            cout << "Entrez le message chiffre : ";
+            cin.getline(mesChifC, sizeof(mesChifC));
 
-    return EXIT_SUCCESS;
-}
+            cout << "Resultats de l'attaque par force brute :" << endl;
+            ForceBruteC(mesChifC);
+        }
+
+
+
+
+        } while (choix != '0');
+
+        return EXIT_SUCCESS;
+    }
+
